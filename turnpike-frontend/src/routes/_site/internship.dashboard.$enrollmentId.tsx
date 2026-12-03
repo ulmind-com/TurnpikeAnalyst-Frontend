@@ -73,14 +73,14 @@ function EnrollmentWorkspace() {
           </div>
           <div className="flex flex-wrap items-center gap-3">
             <a
-              href={`${API_BASE_URL}/api/v1/internship/enrollments/${enrollmentId}/offer-letter`}
+              href={`${API_BASE_URL}/api/v1/internship/enrollments/${enrollmentId}/offer-letter?format=pdf`}
               target="_blank"
               rel="noreferrer"
               className="inline-flex items-center gap-2 rounded-xl border border-primary/25 bg-primary/10 px-3.5 py-1.5 text-xs font-semibold text-primary shadow-sm transition-all hover:bg-primary/20"
-              title="Official Turnpike Analyst Internship Offer Letter"
+              title="Official Turnpike Analyst Internship Offer Letter (PDF)"
             >
               <FileText className="size-3.5" />
-              Offer Letter
+              Offer Letter (PDF)
             </a>
             <StatusBadge status={data.status} />
           </div>

@@ -23,7 +23,7 @@ import {
 import { useState, type FormEvent } from "react";
 import { toast } from "sonner";
 
-import { getCertificateDownloadUrl } from "@turnpike/shared/constants/config";
+import { API_BASE_URL, getCertificateDownloadUrl } from "@turnpike/shared/constants/config";
 import { useVerifyCertificate } from "@turnpike/shared/hooks/use-internship";
 
 export const Route = createFileRoute("/_site/verify/$certificateNumber")({
@@ -104,6 +104,7 @@ function VerifyCertificate() {
   };
 
   const data = verification.data;
+  const isOfferLetter = data?.credential_type === "OFFER_LETTER";
   const durationLabel =
     data?.duration_months && data.duration_months > 0
       ? `${data.duration_months} ${data.duration_months === 1 ? "Month" : "Months"}`
@@ -243,7 +244,7 @@ function VerifyCertificate() {
                         {data.valid ? (
                           <>
                             <CheckCircle2 className="size-3.5" />
-                            Verified &amp; Authentic
+                            {isOfferLetter ? "Verified Offer Letter" : "Verified & Authentic"}
                           </>
                         ) : (
                           <>
@@ -258,12 +259,18 @@ function VerifyCertificate() {
                     </div>
 
                     <h1 className="font-display mt-2.5 text-2xl font-extrabold tracking-tight text-foreground sm:text-3xl">
-                      {data.valid ? "Certificate Verified" : "This Certificate Has Been Revoked"}
+                      {data.valid
+                        ? isOfferLetter
+                          ? "Internship Offer Letter Verified"
+                          : "Certificate Verified"
+                        : "This Certificate Has Been Revoked"}
                     </h1>
 
                     <p className="mt-1 text-sm text-muted-foreground">
                       {data.valid
-                        ? "Officially issued and active in the Turnpike Analyst public credential register."
+                        ? isOfferLetter
+                          ? "Officially issued upon enrollment and active in the Turnpike Analyst internship register."
+                          : "Officially issued and active in the Turnpike Analyst public credential register."
                         : "This credential was withdrawn after issuance and is no longer valid."}
                     </p>
                   </div>
@@ -425,13 +432,31 @@ function VerifyCertificate() {
                   {data.pdf_url ? (
                     <a
                       href={getCertificateDownloadUrl(data.pdf_url, data.certificate_number)}
-                      download={`Turnpike-Certificate-${data.certificate_number}.pdf`}
+                      download={`${isOfferLetter ? "Turnpike-Offer-Letter" : "Turnpike-Certificate"}-${data.certificate_number}.pdf`}
                       target="_blank"
                       rel="noreferrer"
                       className="inline-flex h-11 items-center justify-center gap-2 rounded-xl bg-primary px-5 text-sm font-semibold text-primary-foreground shadow-sm transition-colors hover:bg-primary/90"
                     >
                       <Download className="size-4" />
-                      Download Official Certificate PDF
+                      {isOfferLetter
+                        ? "Download Official Offer Letter PDF"
+                        : "Download Official Certificate PDF"}
+                    </a>
+                  ) : null}
+
+                  {!isOfferLetter && data.offer_letter_url ? (
+                    <a
+                      href={
+                        data.offer_letter_url.startsWith("http")
+                          ? data.offer_letter_url
+                          : `${API_BASE_URL}${data.offer_letter_url}`
+                      }
+                      target="_blank"
+                      rel="noreferrer"
+                      className="inline-flex h-11 items-center justify-center gap-2 rounded-xl border border-border bg-background px-5 text-sm font-semibold text-foreground transition-colors hover:bg-accent"
+                    >
+                      <FileCheck2 className="size-4" />
+                      View Offer Letter PDF
                     </a>
                   ) : null}
 

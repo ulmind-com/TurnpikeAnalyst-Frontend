@@ -350,9 +350,11 @@ export interface CertificateVerification {
   valid: boolean;
   revoked: boolean;
   issuer: string;
+  credential_type?: string;
   consignment_no?: string | null;
   duration_months?: number | null;
   started_at?: string | null;
   technologies?: string[];
   pdf_url?: string | null;
+  offer_letter_url?: string | null;
 }
