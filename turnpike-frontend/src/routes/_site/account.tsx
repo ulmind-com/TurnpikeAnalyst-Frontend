@@ -1,12 +1,14 @@
 import { Link, createFileRoute } from "@tanstack/react-router";
 import { useEffect, useMemo, useState } from "react";
 import {
+  ArrowRight,
   Award,
   BadgeCheck,
   Building,
   CalendarDays,
   CheckCircle2,
   Download,
+  FileText,
   FolderGit2,
   Loader2,
   LogOut,
@@ -290,20 +292,58 @@ function AccountPage() {
               {enrollments.isLoading ? (
                 <RowSkeleton />
               ) : enrollments.data?.length ? (
-                enrollments.data.map((e) => (
-                  <Link
-                    key={e._id}
-                    to="/internship/dashboard/$enrollmentId"
-                    params={{ enrollmentId: e._id }}
-                    className="block rounded-2xl border border-border/70 bg-background/50 p-4 transition-colors hover:border-primary/40 hover:bg-accent"
-                  >
-                    <div className="flex items-start justify-between gap-3">
-                      <p className="min-w-0 flex-1 truncate font-medium text-foreground">{e.project_title}</p>
-                      <StatusBadge status={e.status} />
+                enrollments.data.map((e) => {
+                  const cert = certificates.data?.find((c) => c.enrollment_id === e._id);
+                  const canOfferLetter = e.status !== "REJECTED" && e.status !== "EXPIRED";
+                  return (
+                    <div
+                      key={e._id}
+                      className="rounded-2xl border border-border/70 bg-background/50 p-4 transition-colors hover:border-primary/40"
+                    >
+                      <div className="flex items-start justify-between gap-3">
+                        <Link
+                          to="/internship/dashboard/$enrollmentId"
+                          params={{ enrollmentId: e._id }}
+                          className="min-w-0 flex-1 truncate font-medium text-foreground hover:text-primary"
+                        >
+                          {e.project_title}
+                        </Link>
+                        <StatusBadge status={e.status} />
+                      </div>
+                      <p className="mt-1.5 text-xs text-muted-foreground">{describeDeadline(e)}</p>
+                      <div className="mt-3 flex flex-wrap items-center gap-2">
+                        {canOfferLetter ? (
+                          <a
+                            href={`${API_BASE_URL}/api/v1/internship/enrollments/${e._id}/offer-letter?format=pdf`}
+                            target="_blank"
+                            rel="noreferrer"
+                            className="inline-flex items-center gap-1 rounded-lg border border-primary/30 bg-primary/10 px-2.5 py-1 text-[11px] font-semibold text-primary hover:bg-primary/20"
+                          >
+                            <FileText className="size-3" /> Offer Letter PDF
+                          </a>
+                        ) : null}
+                        {canOfferLetter ? (
+                          <Link
+                            to="/verify/$certificateNumber"
+                            params={{
+                              certificateNumber: cert ? cert.certificate_number : `OL-${e._id}`,
+                            }}
+                            className="inline-flex items-center gap-1 rounded-lg border border-border/80 bg-background px-2.5 py-1 text-[11px] font-semibold text-foreground hover:bg-accent"
+                          >
+                            <BadgeCheck className="size-3" /> Verify
+                          </Link>
+                        ) : null}
+                        <Link
+                          to="/internship/dashboard/$enrollmentId"
+                          params={{ enrollmentId: e._id }}
+                          className="inline-flex items-center gap-1 rounded-lg border border-border/80 bg-background px-2.5 py-1 text-[11px] font-semibold text-foreground hover:bg-accent"
+                        >
+                          Workspace <ArrowRight className="size-3" />
+                        </Link>
+                      </div>
                     </div>
-                    <p className="mt-1.5 text-xs text-muted-foreground">{describeDeadline(e)}</p>
-                  </Link>
-                ))
+                  );
+                })
               ) : (
                 <EmptyState
                   icon={FolderGit2}

@@ -1,5 +1,5 @@
 import { Link, createFileRoute } from "@tanstack/react-router";
-import { ArrowRight, Download, Loader2 } from "lucide-react";
+import { ArrowRight, BadgeCheck, Download, FileText, Loader2 } from "lucide-react";
 
 import { GoogleSignInButton } from "@/components/internship/google-sign-in-button";
 import { StatusBadge, describeDeadline } from "@/components/internship/status";
@@ -81,28 +81,68 @@ function Dashboard() {
             </div>
           ) : (
             <ul className="mt-4 space-y-4">
-              {enrollments.data.map((enrollment) => (
-                <li key={enrollment._id}>
-                  <Link
-                    to="/internship/dashboard/$enrollmentId"
-                    params={{ enrollmentId: enrollment._id }}
-                    className="group flex flex-col gap-4 rounded-3xl border border-border bg-card p-7 shadow-sm transition-colors hover:border-primary/50 sm:flex-row sm:items-center sm:justify-between"
+              {enrollments.data.map((enrollment) => {
+                const cert = certificates.data?.find((c) => c.enrollment_id === enrollment._id);
+                const canOfferLetter =
+                  enrollment.status !== "REJECTED" && enrollment.status !== "EXPIRED";
+                return (
+                  <li
+                    key={enrollment._id}
+                    className="flex flex-col gap-4 rounded-3xl border border-border bg-card p-7 shadow-sm transition-colors hover:border-primary/40 sm:flex-row sm:items-center sm:justify-between"
                   >
                     <div>
-                      <h3 className="font-display text-lg font-semibold text-foreground">
-                        {enrollment.track_title}
-                      </h3>
+                      <div className="flex flex-wrap items-center gap-3">
+                        <Link
+                          to="/internship/dashboard/$enrollmentId"
+                          params={{ enrollmentId: enrollment._id }}
+                          className="font-display text-lg font-semibold text-foreground hover:text-primary"
+                        >
+                          {enrollment.track_title}
+                        </Link>
+                        <StatusBadge status={enrollment.status} />
+                      </div>
                       <p className="mt-1.5 text-sm text-muted-foreground">
                         {describeDeadline(enrollment)}
                       </p>
                     </div>
-                    <div className="flex items-center gap-4">
-                      <StatusBadge status={enrollment.status} />
-                      <ArrowRight className="size-4 text-muted-foreground transition-transform group-hover:translate-x-0.5" />
+                    <div className="flex flex-wrap items-center gap-2.5">
+                      {canOfferLetter ? (
+                        <a
+                          href={`${API_BASE_URL}/api/v1/internship/enrollments/${enrollment._id}/offer-letter?format=pdf`}
+                          target="_blank"
+                          rel="noreferrer"
+                          className="inline-flex items-center gap-1.5 rounded-full border border-primary/30 bg-primary/10 px-4 py-2 text-xs font-semibold text-primary transition-colors hover:bg-primary/20"
+                        >
+                          <FileText className="size-3.5" />
+                          Offer Letter (PDF)
+                        </a>
+                      ) : null}
+                      {canOfferLetter ? (
+                        <Link
+                          to="/verify/$certificateNumber"
+                          params={{
+                            certificateNumber: cert
+                              ? cert.certificate_number
+                              : `OL-${enrollment._id}`,
+                          }}
+                          className="inline-flex items-center gap-1.5 rounded-full border border-border px-4 py-2 text-xs font-semibold text-foreground transition-colors hover:bg-accent"
+                        >
+                          <BadgeCheck className="size-3.5" />
+                          Verify
+                        </Link>
+                      ) : null}
+                      <Link
+                        to="/internship/dashboard/$enrollmentId"
+                        params={{ enrollmentId: enrollment._id }}
+                        className="inline-flex items-center gap-1.5 rounded-full bg-primary px-4 py-2 text-xs font-semibold text-primary-foreground transition-colors hover:bg-primary/90"
+                      >
+                        Open
+                        <ArrowRight className="size-3.5" />
+                      </Link>
                     </div>
-                  </Link>
-                </li>
-              ))}
+                  </li>
+                );
+              })}
             </ul>
           )}
         </section>
