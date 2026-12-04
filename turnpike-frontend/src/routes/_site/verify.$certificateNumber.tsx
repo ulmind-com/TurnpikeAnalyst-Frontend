@@ -486,10 +486,10 @@ function VerifyCertificate() {
                 </div>
               ) : null}
 
-              {/* Statutory Registrations Trust Strip */}
+              {/* Statutory Registrations & Full Company Details */}
               <div className="border-t border-border/70 pt-6">
                 <p className="text-center text-[11px] font-semibold uppercase tracking-[0.14em] text-muted-foreground">
-                  Registered &amp; Accredited Issuing Entity
+                  Registered &amp; Accredited Issuing Entity — Full Company Details
                 </p>
 
                 <div className="mt-4 grid grid-cols-1 gap-4 rounded-2xl border border-border/60 bg-white/95 p-4 text-slate-800 sm:grid-cols-3">
@@ -530,10 +530,57 @@ function VerifyCertificate() {
                   </div>
                 </div>
 
-                <p className="mt-3 text-center text-xs text-muted-foreground">
-                  Turnpike Analyst LLC (Allentown, PA 18101, USA) &middot; Turnpike Analyst LLP
-                  (Kolkata 700091, India)
-                </p>
+                <div className="mt-4 grid grid-cols-1 gap-3 rounded-2xl border border-border/70 bg-muted/20 p-4 text-xs sm:grid-cols-3">
+                  <div>
+                    <p className="font-semibold uppercase tracking-wider text-[10px] text-muted-foreground">
+                      Global Headquarter (USA)
+                    </p>
+                    <p className="mt-1 font-semibold text-foreground">Turnpike Analyst LLC</p>
+                    <p className="mt-0.5 leading-relaxed text-muted-foreground">
+                      Hamilton Business Center – Suite 328, 1101 Hamilton St, Allentown,
+                      Pennsylvania 18101, USA
+                    </p>
+                  </div>
+
+                  <div>
+                    <p className="font-semibold uppercase tracking-wider text-[10px] text-muted-foreground">
+                      India Division Office
+                    </p>
+                    <p className="mt-1 font-semibold text-foreground">Turnpike Analyst LLP</p>
+                    <p className="mt-0.5 leading-relaxed text-muted-foreground">
+                      Kolkata, West Bengal 700091, India &middot; MCA LLP ID:{" "}
+                      <span className="font-mono font-semibold text-foreground">ABZ-6948</span>{" "}
+                      &middot; Trade Reg:{" "}
+                      <span className="font-mono font-semibold text-foreground">1318</span>
+                    </p>
+                  </div>
+
+                  <div>
+                    <p className="font-semibold uppercase tracking-wider text-[10px] text-muted-foreground">
+                      Official Verification Desk
+                    </p>
+                    <p className="mt-1 text-foreground">
+                      <a
+                        href="mailto:hr@turnpikeanalyst.com"
+                        className="font-semibold text-primary hover:underline"
+                      >
+                        hr@turnpikeanalyst.com
+                      </a>
+                    </p>
+                    <p className="mt-0.5 text-muted-foreground">
+                      <a
+                        href="https://www.turnpikeanalyst.com"
+                        target="_blank"
+                        rel="noreferrer"
+                        className="hover:underline"
+                      >
+                        www.turnpikeanalyst.com
+                      </a>{" "}
+                      &middot; VP Sales &amp; Marketing: Rajib Hossain &middot; Client Partner:
+                      Mohammed Ekbaluddin
+                    </p>
+                  </div>
+                </div>
               </div>
             </div>
           </div>
