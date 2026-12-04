@@ -222,3 +222,32 @@ export const adminRevokeCertificate = (id: string, reason: string) =>
     method: "POST",
     params: { reason },
   });
+
+export interface ManualOfferLetterPayload {
+  user_id?: string | null;
+  recipient_name: string;
+  email: string;
+  project_title: string;
+  college_name?: string;
+  start_date: string;
+  end_date: string;
+  issue_date?: string;
+  duration_months?: number;
+  technologies?: string[];
+}
+
+export interface ManualOfferLetterResponse {
+  sent: boolean;
+  enrollment_id: string;
+  consignment_no: string;
+  verify_id: string;
+  recipient_name: string;
+  email: string;
+}
+
+export const adminSendOfferLetter = (payload: ManualOfferLetterPayload) =>
+  request<ManualOfferLetterResponse>({
+    url: `${ADMIN}/offer-letters/send`,
+    method: "POST",
+    data: payload,
+  });

@@ -198,3 +198,13 @@ export const useAdminRevokeCertificate = () => {
     },
   });
 };
+
+export const useAdminSendOfferLetter = () => {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: (payload: api.ManualOfferLetterPayload) => api.adminSendOfferLetter(payload),
+    onSuccess: () => {
+      void queryClient.invalidateQueries({ queryKey: ["internship", "admin", "submissions"] });
+    },
+  });
+};

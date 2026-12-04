@@ -354,6 +354,7 @@ export interface CertificateVerification {
   consignment_no?: string | null;
   duration_months?: number | null;
   started_at?: string | null;
+  ended_at?: string | null;
   technologies?: string[];
   pdf_url?: string | null;
   offer_letter_url?: string | null;

@@ -397,10 +397,12 @@ function VerifyCertificate() {
                   <div className="rounded-2xl border border-border/70 bg-background/60 p-4">
                     <dt className="flex items-center gap-1.5 text-xs font-medium text-muted-foreground">
                       <Calendar className="size-3.5" />
-                      Commenced
+                      {data.ended_at ? "Internship Period" : "Commenced"}
                     </dt>
                     <dd className="mt-1.5 text-sm font-semibold text-foreground">
-                      {formatMonthYear(data.started_at)}
+                      {data.ended_at
+                        ? `${formatDateLong(data.started_at)} – ${formatDateLong(data.ended_at)}`
+                        : formatMonthYear(data.started_at)}
                     </dd>
                   </div>
                 ) : null}
