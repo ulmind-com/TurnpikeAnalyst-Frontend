@@ -42,16 +42,16 @@ function ProposeProject() {
   const handleSubmit = async (event: FormEvent) => {
     event.preventDefault();
     const intended = stack
-      .split("\n")
+      .split(/[\n,]+/)
       .map((line) => line.trim())
       .filter(Boolean);
 
-    if (summary.trim().length < 40) {
-      toast.error("Describe the project in a little more detail.");
+    if (summary.trim().length < 10) {
+      toast.error("Describe the project purpose in at least 10 characters.");
       return;
     }
     if (!intended.length) {
-      toast.error("Name at least one technology you intend to use.");
+      toast.error("Name at least one programming language or technology you selected.");
       return;
     }
 
@@ -65,7 +65,7 @@ function ProposeProject() {
           intended_stack: intended,
         },
       });
-      toast.success("You're enrolled. The clock starts now.");
+      toast.success("Project started! Your Official Offer Letter has been emailed to you.");
       void navigate({
         to: "/internship/dashboard/$enrollmentId",
         params: { enrollmentId: created._id },
@@ -133,16 +133,16 @@ function ProposeProject() {
           <form onSubmit={handleSubmit} className="mt-10 space-y-6">
             <div>
               <label htmlFor="title" className="block text-sm font-medium text-foreground">
-                What are you building?
+                Name of the project
               </label>
               <input
                 id="title"
                 required
-                minLength={4}
+                minLength={3}
                 maxLength={150}
                 value={title}
                 onChange={(event) => setTitle(event.target.value)}
-                placeholder="Shipment reconciliation API"
+                placeholder="Customer Retention & CRM System"
                 className="mt-2 w-full rounded-xl border border-input bg-background px-4 py-3 text-sm text-foreground outline-none transition-colors focus-visible:border-primary"
               />
             </div>
@@ -180,7 +180,7 @@ function ProposeProject() {
                 placeholder={"React\nFastAPI\nPostgreSQL"}
                 className="mt-2 w-full resize-y rounded-xl border border-input bg-background px-4 py-3 text-sm text-foreground outline-none transition-colors focus-visible:border-primary"
               />
-              <p className="mt-2 text-xs text-muted-foreground">One per line.</p>
+              <p className="mt-2 text-xs text-muted-foreground">One per line or comma-separated.</p>
             </div>
 
             <div>

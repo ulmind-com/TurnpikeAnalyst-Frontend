@@ -158,11 +158,21 @@ export const adminDecide = (
   approved: boolean,
   notes?: string,
   demoVerified = false,
+  startDate?: string,
+  endDate?: string,
+  durationMonths?: number,
 ) =>
   request<EnrollmentAdmin>({
     url: `${ADMIN}/submissions/${id}/decision`,
     method: "POST",
-    data: { approved, notes, demo_verified: demoVerified },
+    data: {
+      approved,
+      notes,
+      demo_verified: demoVerified,
+      ...(startDate ? { start_date: startDate } : {}),
+      ...(endDate ? { end_date: endDate } : {}),
+      ...(durationMonths ? { duration_months: durationMonths } : {}),
+    },
   });
 
 export const adminListTemplates = () =>

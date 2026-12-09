@@ -144,12 +144,27 @@ export const useAdminDecide = () => {
       approved,
       notes,
       demoVerified,
+      startDate,
+      endDate,
+      durationMonths,
     }: {
       id: string;
       approved: boolean;
       notes?: string;
       demoVerified?: boolean;
-    }) => api.adminDecide(id, approved, notes, demoVerified),
+      startDate?: string;
+      endDate?: string;
+      durationMonths?: number;
+    }) =>
+      api.adminDecide(
+        id,
+        approved,
+        notes,
+        demoVerified,
+        startDate,
+        endDate,
+        durationMonths,
+      ),
     onSuccess: (data) => {
       queryClient.setQueryData(internshipKeys.adminSubmission(data._id), data);
       void queryClient.invalidateQueries({ queryKey: ["internship", "admin", "submissions"] });
