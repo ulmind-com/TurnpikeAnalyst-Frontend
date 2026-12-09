@@ -72,16 +72,27 @@ function EnrollmentWorkspace() {
             <p className="mt-2 text-muted-foreground">{describeDeadline(data)}</p>
           </div>
           <div className="flex flex-wrap items-center gap-3">
-            <a
-              href={`${API_BASE_URL}/api/v1/internship/enrollments/${enrollmentId}/offer-letter?format=pdf`}
-              target="_blank"
-              rel="noreferrer"
-              className="inline-flex items-center gap-2 rounded-xl border border-primary/25 bg-primary/10 px-3.5 py-1.5 text-xs font-semibold text-primary shadow-sm transition-all hover:bg-primary/20"
-              title="Official Turnpike Analyst Internship Offer Letter (PDF)"
-            >
-              <FileText className="size-3.5" />
-              Offer Letter (PDF)
-            </a>
+            {data.status === "APPROVED" ||
+            Boolean((data as { manual_offer_letter?: boolean }).manual_offer_letter) ? (
+              <a
+                href={`${API_BASE_URL}/api/v1/internship/enrollments/${enrollmentId}/offer-letter?format=pdf`}
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex items-center gap-2 rounded-xl border border-primary/25 bg-primary/10 px-3.5 py-1.5 text-xs font-semibold text-primary shadow-sm transition-all hover:bg-primary/20"
+                title="Official Turnpike Analyst Internship Offer Letter (PDF)"
+              >
+                <FileText className="size-3.5" />
+                Offer Letter (PDF)
+              </a>
+            ) : (
+              <span
+                className="inline-flex items-center gap-1.5 rounded-xl border border-border bg-muted/60 px-3.5 py-1.5 text-xs font-medium text-muted-foreground"
+                title="Offer Letter and Certificate unlock after Admin Panel approval"
+              >
+                <Lock className="size-3.5" />
+                Pending Admin Approval
+              </span>
+            )}
             <StatusBadge status={data.status} />
           </div>
         </header>

@@ -57,7 +57,9 @@ function TrackDetail() {
         track_id: track.data._id,
         duration_months: months,
       });
-      toast.success("You're enrolled. The clock starts now.");
+      toast.success(
+        "Project registered! Your Offer Letter & Certificate will be emailed once approved by an administrator.",
+      );
       void navigate({ to: "/internship/dashboard/$enrollmentId", params: { enrollmentId: created._id } });
     } catch (error) {
       toast.error(describeError(error));

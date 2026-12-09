@@ -65,7 +65,9 @@ function ProposeProject() {
           intended_stack: intended,
         },
       });
-      toast.success("Project started! Your Official Offer Letter has been emailed to you.");
+      toast.success(
+        "Project registered! Your Offer Letter & Certificate will be emailed once approved by an administrator.",
+      );
       void navigate({
         to: "/internship/dashboard/$enrollmentId",
         params: { enrollmentId: created._id },

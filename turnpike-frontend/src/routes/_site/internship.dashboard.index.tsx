@@ -84,7 +84,8 @@ function Dashboard() {
               {enrollments.data.map((enrollment) => {
                 const cert = certificates.data?.find((c) => c.enrollment_id === enrollment._id);
                 const canOfferLetter =
-                  enrollment.status !== "REJECTED" && enrollment.status !== "EXPIRED";
+                  enrollment.status === "APPROVED" ||
+                  Boolean((enrollment as { manual_offer_letter?: boolean }).manual_offer_letter);
                 return (
                   <li
                     key={enrollment._id}
