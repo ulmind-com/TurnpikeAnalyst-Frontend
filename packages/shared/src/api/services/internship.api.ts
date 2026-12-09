@@ -73,6 +73,7 @@ export const analyzeSources = (
     url: `${BASE}/me/enrollments/${enrollmentId}/analyze-sources`,
     method: "POST",
     data: payload,
+    timeout: 120_000,
   });
 
 /** Download the stored source archive as a Blob. Goes through the API client so
@@ -92,7 +93,12 @@ export const getMyEnrollment = (id: string) =>
   request<Enrollment>({ url: `${BASE}/me/enrollments/${id}`, method: "GET" });
 
 export const submitProject = (id: string, payload: SubmissionPayload) =>
-  request<Enrollment>({ url: `${BASE}/me/enrollments/${id}/submit`, method: "POST", data: payload });
+  request<Enrollment>({
+    url: `${BASE}/me/enrollments/${id}/submit`,
+    method: "POST",
+    data: payload,
+    timeout: 120_000,
+  });
 
 export const submitAnswers = (id: string, payload: AnswerPayload) =>
   request<Enrollment>({ url: `${BASE}/me/enrollments/${id}/answers`, method: "POST", data: payload });
