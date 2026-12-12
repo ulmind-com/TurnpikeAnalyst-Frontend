@@ -219,6 +219,8 @@ export interface Enrollment {
   questions: FollowUpQuestion[];
   review_due_at?: string | null;
   certificate_id?: string | null;
+  manual_offer_letter?: boolean;
+  consignment_no?: string | null;
   decision_notes?: string | null;
   review_failed?: boolean;
 }

@@ -147,7 +147,7 @@ export const adminListSubmissions = (status?: InternshipStatus) =>
   request<EnrollmentAdmin[]>({
     url: `${ADMIN}/submissions`,
     method: "GET",
-    params: status ? { status } : undefined,
+    params: status ? { status, limit: 500 } : { limit: 500 },
   });
 
 export const adminGetSubmission = (id: string) =>
